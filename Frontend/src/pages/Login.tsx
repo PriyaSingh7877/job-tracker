@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { loginUser } from '../services/api'
@@ -13,23 +14,32 @@ function Login() {
     password: ''
   })
 
+  // error message store karne ke liye
+  const [error, setError] = useState('')
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
   const handleSubmit = async () => {
+    setError('') // purana error hata do
     try {
       const response = await loginUser(formData)
       localStorage.setItem('token', response.data.token)
       navigate('/dashboard')
-    } catch (error) {
-      alert('Invalid email or password!')
+    } catch (err) {
+      // backend ka message dikhao (jaise: Invalid email or password!)
+      if (axios.isAxiosError(err)) {
+        setError(err.response?.data?.message || 'Something went wrong!')
+      } else {
+        setError('Something went wrong!')
+      }
     }
   }
 
   return (
     <div className="min-h-screen relative flex items-center justify-center bg-linear-to-br from-indigo-50 to-purple-50">
-      
+
       {/* Asli ParticlesBackground component */}
       <ParticlesBackground />
 
@@ -72,6 +82,13 @@ function Login() {
             className="w-full border border-gray-200 rounded-xl px-4 py-2 focus:outline-none focus:border-indigo-400 bg-white/70"
           />
         </div>
+
+        {/* Error message yahan dikhega */}
+        {error && (
+          <p className="text-red-500 text-sm text-center mb-3">
+            {error}
+          </p>
+        )}
 
         <motion.button
           whileHover={{ scale: 1.03, backgroundColor: '#4338ca' }}

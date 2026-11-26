@@ -4,7 +4,7 @@ import axios from 'axios'
 // base URL set kiya - yahan backend chal raha hai
 // har API call mein ye URL automatically lagega aage
 const API = axios.create({
-  baseURL: 'http://localhost:5000/api'
+  baseURL: `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api`
 })
 
 // ========== AUTH APIs ==========
