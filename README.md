@@ -2,6 +2,9 @@
 
 > A full-stack web app to track your job applications in one place!
 > 
+
+🔗 **Live Demo:** [job-tracker-kappa-gold.vercel.app](https://job-tracker-kappa-gold.vercel.app)
+
 💻 **GitHub:** [PriyaSingh7877/job-tracker](https://github.com/PriyaSingh7877/job-tracker)
 
 ---
